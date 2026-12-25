@@ -1,0 +1,1 @@
+chrome --disable-features=Vulkan,Graphite,SkiaGraphite --use-gl=egl

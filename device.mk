@@ -39,7 +39,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_PRODUCT_PROPERTIES += \
     masterclear.allow_retain_esim_profiles_after_fdr=true
 
+# userdebug only: init.crosshatch.rc copies this to /data/local/tmp so Chrome
+# uses EGL instead of Vulkan/Graphite on Adreno 630.
 PRODUCT_COPY_FILES += \
+    device/google/crosshatch/chrome-command-line:$(TARGET_COPY_OUT_VENDOR)/etc/chrome-command-line \
     device/google/crosshatch/default-permissions.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default-permissions/default-permissions.xml \
     device/google/crosshatch/component-overrides.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sysconfig/component-overrides.xml \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml \
