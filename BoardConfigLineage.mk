@@ -45,3 +45,6 @@ BOARD_SEPOLICY_DIRS += device/google/crosshatch/sepolicy-lineage/vendor
 
 # Verified Boot
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
+
+# Boot animation (ROM Nerve Centre)
+TARGET_BOOTANIMATION := vendor/bmobile/bootanimation/bootanimation.zip
