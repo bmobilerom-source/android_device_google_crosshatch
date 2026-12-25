@@ -27,3 +27,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=blueline
 
 $(call inherit-product, vendor/google/blueline/blueline-vendor.mk)
+
+# Must run after vendor inherit: PRODUCT_PACKAGES_REMOVE is not consumed by the build.
+$(call inherit-product, device/google/crosshatch/crosshatch-retrofit-super-trim.mk)

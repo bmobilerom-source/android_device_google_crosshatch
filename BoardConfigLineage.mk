@@ -10,6 +10,9 @@ TARGET_COMPILE_WITH_MSM_KERNEL := true
 TARGET_KERNEL_CLANG_VERSION := r416183b
 TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
 TARGET_KERNEL_CONFIG := b1c1_defconfig
+# msm-4.9 gold+LLVMgold LTO module links (qcacld wlan.ko) fail intermittently when
+# lto-llvm temp objects under out/soong/.temp disappear during parallel builds.
+KERNEL_LTO := none
 TARGET_KERNEL_LLVM_BINUTILS := false
 TARGET_KERNEL_SOURCE := kernel/google/msm-4.9
 TARGET_NEEDS_DTBOIMAGE := true
@@ -27,8 +30,13 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 
 # Reserve space for gapps install
 -include vendor/lineage/config/BoardConfigReservedSize.mk
-ifneq ($(WITH_GMS),true)
-BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 1069547520
+# Retrofit super group is fixed at 4069523456 bytes (Pixel 3/3 XL retrofit dynamic partitions).
+# lpmake logical size ≈ used blocks + *_PARTITION_RESERVED_SIZE (see build_image.py).
+# BmobileMusic (~10 MiB) is kept; reclaim super space from OTA headroom, not app drops.
+ifeq ($(PRODUCT_RETROFIT_DYNAMIC_PARTITIONS),true)
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 148000000
+BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 12582912
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 29360128
 endif
 
 # SELinux
