@@ -20,6 +20,9 @@
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
+    <!-- Pixel 3 speaker is quiet; default RING to max of the 7-step scale. -->
+    <integer name="config_audio_ring_vol_default">7</integer>
+
     <!-- List of comma separated package names for which we the system will not show crash, ANR,
          etc. dialogs. -->
     <string translatable="false" name="config_appsNotReportingCrashes">com.google.android.euicc</string>
@@ -69,4 +72,9 @@
          * The device must be provisioned with HDCP keys (for protected content).
     -->
     <bool name="config_enableWifiDisplay">true</bool>
+
+    <!-- System motion prediction for touch. Pixel 3 XL is 60 Hz; 20 ms covers typical
+         input + display pipeline delay. -->
+    <bool name="config_enableMotionPrediction">true</bool>
+    <integer name="config_motionPredictionOffsetNanos">20000000</integer>
 </resources>

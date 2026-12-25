@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Dynamic Island off at boot; user enables from Settings (starter is gated) -->
+    <integer name="def_status_bar_dynamic_island">0</integer>
+    <integer name="def_status_bar_dynamic_island_auto_cutout">0</integer>
+    <!-- Axion-style advanced restart submenu on by default -->
+    <bool name="def_advanced_reboot">true</bool>
+</resources>

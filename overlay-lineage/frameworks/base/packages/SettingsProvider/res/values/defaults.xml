@@ -21,4 +21,14 @@
     <integer name="def_screen_brightness">82</integer>
     <!-- Set the automatic brightness mode on by default -->
     <bool name="def_screen_brightness_automatic_mode">true</bool>
+    <!-- Incoming ringtone must be full volume immediately. -->
+    <bool name="def_apply_ramping_ringer">false</bool>
+
+    <!-- Island + Bubble Notice off at boot; user enables from Settings -->
+    <integer name="def_status_bar_dynamic_island">0</integer>
+    <integer name="def_status_bar_dynamic_island_auto_cutout">0</integer>
+    <integer name="def_status_bar_bubble_notice">0</integer>
+    <!-- Lockscreen widgets including MEDIA (not full-bleed media art) -->
+    <integer name="def_lockscreen_widgets_enabled">1</integer>
+    <string name="def_lockscreen_widgets_extras" translatable="false">RINGER,TORCH,MEDIA,TIMER,QRSCANNER</string>
 </resources>

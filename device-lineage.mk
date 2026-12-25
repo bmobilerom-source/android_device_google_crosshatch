@@ -47,6 +47,25 @@ $(call soong_config_set,livedisplay_sdm,enable_dm,false)
 PRODUCT_PACKAGES += \
     GoogleParts
 
+# Face Unlock (ParanoidSense / crDroid-Axion path)
+# Disabled: SenseProvider in system_server + Megvii HAL caused boot-loop
+# suspicion on crosshatch (framework_watchdog fatal_count=3). Re-enable after
+# stable boot and camera_id validation.
+TARGET_FACE_UNLOCK_SUPPORTED := false
+
+ifeq ($(TARGET_FACE_UNLOCK_SUPPORTED),true)
+PRODUCT_PACKAGES += \
+    FaceUnlock \
+    FaceUnlockOverlay
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.biometrics.face.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/android.hardware.biometrics.face.xml
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.face.sense_service=true \
+    ro.face.sense_service.camera_id=1
+endif
+
 # RCS
 PRODUCT_PACKAGES += \
     PresencePolling \
@@ -64,6 +83,15 @@ PRODUCT_PACKAGES += \
 
 # Display
 $(call soong_config_set,qtidisplay,drmpp,true)
+
+# Background blur (QS / notification shade). Users can still disable it in
+# Monet Colors; battery saver and critical thermal already force it off.
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+    ro.surface_flinger.supports_background_blur=1
+
+# Predictive back: force OnBackInvoked even when the app did not opt in.
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.wm.debug.predictive_back_always_enforce=1
 
 # Identity credential
 PRODUCT_PACKAGES += \

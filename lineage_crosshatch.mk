@@ -4,6 +4,14 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Unique OTA zip / ro.lineage.version tag (must precede common_full_phone → version.mk).
+TARGET_UNOFFICIAL_BUILD_ID := BMOBILE
+LINEAGE_VERSION_APPEND_TIME_OF_DAY := true
+
+# Dogfood: ADB without on-device Allow dialog (needed when UI is black).
+# Must precede common_full_phone → sets ro.adb.secure=0. Remove for release.
+WITH_ADB_INSECURE := true
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
