@@ -47,4 +47,16 @@
     <!-- Shift the cutout area of the statusbar to the correct position. -->
     <dimen name="status_bar_padding_start">20dp</dimen>
     <dimen name="status_bar_padding_end">8dp</dimen>
+
+    <!-- Pixel 3 XL: portrait status bar / camera notch is 171px tall (see status_bar_height_portrait). -->
+    <dimen name="qqs_header_offset_top">@*android:dimen/status_bar_height</dimen>
+    <dimen name="qs_header_notch_margin_min">0px</dimen>
+    <!-- MotionLayout header: room for notch band + clock/carrier row -->
+    <dimen name="qs_header_height">240dp</dimen>
+    <dimen name="large_screen_shade_header_min_height">58dp</dimen>
+    <dimen name="qs_header_row_min_height">58dp</dimen>
+    <dimen name="qs_header_custom_clock_max_width">112dp</dimen>
+    <item name="qqs_expand_custom_clock_scale" format="float" type="dimen">1.12</item>
+    <!-- Scale pivot below the notch so expanded QS clocks do not grow into the cutout -->
+    <dimen name="qs_header_custom_clock_pivot_y">52dp</dimen>
 </resources>
